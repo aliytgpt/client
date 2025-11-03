@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AYO STORE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Login Screen */
+        #login-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        #login-screen h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        #login-screen p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .login-form {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            width: 90%;
+            max-width: 400px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+        }
+        
+        button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            width: 100%;
+            font-weight: 600;
+        }
+        
+        button:hover {
+            background: #ff5252;
+        }
+        
+        /* Main Dashboard */
+        #dashboard {
+            display: none;
+        }
+        
+        header {
+            background: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #6a11cb;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: #6a11cb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .main-content {
+            display: flex;
+            margin-top: 20px;
+            gap: 20px;
+        }
+        
+        .sidebar {
+            width: 250px;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .channels-list {
+            list-style: none;
+        }
+        
+        .channel {
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .channel.active {
+            background: #6a11cb;
+            color: white;
+        }
+        
+        .channel:hover:not(.active) {
+            background: #f0f0f0;
+        }
+        
+        .content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .announcements, .chat-area {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            font-weight: 600;
+        }
+        
+        .announcement-item {
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid #6a11cb;
+        }
+        
+        .announcement-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .announcement-date {
+            font-size: 0.8rem;
+            color: #777;
+            margin-bottom: 8px;
+        }
+        
+        .messages-container {
+            height: 300px;
+            overflow-y: auto;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            max-width: 80%;
+        }
+        
+        .message.sent {
+            background: #e3f2fd;
+            margin-left: auto;
+            border-bottom-right-radius: 0;
+        }
+        
+        .message.received {
+            background: #f5f5f5;
+            border-bottom-left-radius: 0;
+        }
+        
+        .message-sender {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .message-time {
+            font-size: 0.7rem;
+            color: #777;
+            text-align: right;
+            margin-top: 5px;
+        }
+        
+        .chat-input {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .chat-input button {
+            width: auto;
+            padding: 12px 20px;
+        }
+        
+        .notification-badge {
+            background: #ff6b6b;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            margin-left: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+            }
+            
+            .message {
+                max-width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen">
+        <h1>AYO STORE</h1>
+        <p>Join our community to stay updated</p>
+        <div class="login-form">
+            <div class="form-group">
+                <label for="username">Your Name</label>
+                <input type="text" id="username" placeholder="Enter your name">
+            </div>
+            <button id="join-btn">JOIN NOW</button>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard">
+        <header>
+            <div class="logo">AYO STORE</div>
+            <div class="user-info">
+                <span id="welcome-user">Welcome, User!</span>
+                <div class="user-avatar" id="user-avatar">U</div>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="main-content">
+                <div class="sidebar">
+                    <h3>Channels</h3>
+                    <ul class="channels-list">
+                        <li class="channel active">📢 Announcements</li>
+                        <li class="channel">💬 General Chat</li>
+                        <li class="channel">🛒 New Products</li>
+                        <li class="channel">📋 Orders</li>
+                    </ul>
+                </div>
+
+                <div class="content-area">
+                    <div class="announcements">
+                        <h3 class="section-title">Announcements</h3>
+                        <div class="announcement-item">
+                            <div class="announcement-title">New Product Launch</div>
+                            <div class="announcement-date">May 15, 2023</div>
+                            <div class="announcement-content">We're excited to announce our new product line launching next week. Stay tuned for more details!</div>
+                        </div>
+                        <div class="announcement-item">
+                            <div class="announcement-title">Website Maintenance</div>
+                            <div class="announcement-date">May 10, 2023</div>
+                            <div class="announcement-content">Our website will be undergoing maintenance this weekend. Some features may be temporarily unavailable.</div>
+                        </div>
+                        <div class="announcement-item">
+                            <div class="announcement-title">Special Discount</div>
+                            <div class="announcement-date">May 5, 2023</div>
+                            <div class="announcement-content">Enjoy 20% off on all products this week. Use code: AYO20 at checkout.</div>
+                        </div>
+                    </div>
+
+                    <div class="chat-area">
+                        <h3 class="section-title">Direct Message <span class="notification-badge">3</span></h3>
+                        <div class="messages-container" id="messages-container">
+                            <div class="message received">
+                                <div class="message-sender">Admin</div>
+                                <div class="message-text">Hello! How can I help you today?</div>
+                                <div class="message-time">10:30 AM</div>
+                            </div>
+                            <div class="message sent">
+                                <div class="message-sender">You</div>
+                                <div class="message-text">I have a question about my order</div>
+                                <div class="message-time">10:32 AM</div>
+                            </div>
+                            <div class="message received">
+                                <div class="message-sender">Admin</div>
+                                <div class="message-text">Sure, I'd be happy to help. What's your order number?</div>
+                                <div class="message-time">10:33 AM</div>
+                            </div>
+                        </div>
+                        <div class="chat-input">
+                            <input type="text" id="message-input" placeholder="Type your message here...">
+                            <button id="send-btn">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const loginScreen = document.getElementById('login-screen');
+        const dashboard = document.getElementById('dashboard');
+        const joinBtn = document.getElementById('join-btn');
+        const usernameInput = document.getElementById('username');
+        const welcomeUser = document.getElementById('welcome-user');
+        const userAvatar = document.getElementById('user-avatar');
+        const messageInput = document.getElementById('message-input');
+        const sendBtn = document.getElementById('send-btn');
+        const messagesContainer = document.getElementById('messages-container');
+
+        // Join the community
+        joinBtn.addEventListener('click', function() {
+            const username = usernameInput.value.trim();
+            
+            if (username) {
+                // Show dashboard
+                loginScreen.style.display = 'none';
+                dashboard.style.display = 'block';
+                
+                // Update user info
+                welcomeUser.textContent = `Welcome, ${username}!`;
+                userAvatar.textContent = username.charAt(0).toUpperCase();
+                
+                // Store username in localStorage
+                localStorage.setItem('username', username);
+            } else {
+                alert('Please enter your name to join');
+            }
+        });
+
+        // Send message functionality
+        sendBtn.addEventListener('click', sendMessage);
+        messageInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        function sendMessage() {
+            const message = messageInput.value.trim();
+            
+            if (message) {
+                const username = localStorage.getItem('username') || 'You';
+                const now = new Date();
+                const timeString = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                
+                // Create message element
+                const messageElement = document.createElement('div');
+                messageElement.classList.add('message', 'sent');
+                messageElement.innerHTML = `
+                    <div class="message-sender">${username}</div>
+                    <div class="message-text">${message}</div>
+                    <div class="message-time">${timeString}</div>
+                `;
+                
+                // Add to messages container
+                messagesContainer.appendChild(messageElement);
+                
+                // Clear input
+                messageInput.value = '';
+                
+                // Scroll to bottom
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                
+                // Simulate admin response after a delay
+                setTimeout(simulateAdminResponse, 1000 + Math.random() * 2000);
+            }
+        }
+
+        function simulateAdminResponse() {
+            const responses = [
+                "Thanks for your message. I'll get back to you soon.",
+                "I've noted your query. Our team will respond shortly.",
+                "Thank you for reaching out. How can I assist you further?",
+                "I understand your concern. Let me check that for you.",
+                "We appreciate your feedback. Is there anything else you need help with?"
+            ];
+            
+            const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+            const now = new Date();
+            const timeString = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            
+            // Create message element
+            const messageElement = document.createElement('div');
+            messageElement.classList.add('message', 'received');
+            messageElement.innerHTML = `
+                <div class="message-sender">Admin</div>
+                <div class="message-text">${randomResponse}</div>
+                <div class="message-time">${timeString}</div>
+            `;
+            
+            // Add to messages container
+            messagesContainer.appendChild(messageElement);
+            
+            // Scroll to bottom
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            // Update notification badge
+            const badge = document.querySelector('.notification-badge');
+            if (badge) {
+                const currentCount = parseInt(badge.textContent);
+                badge.textContent = currentCount + 1;
+            }
+        }
+
+        // Check if user is already logged in
+        window.addEventListener('DOMContentLoaded', function() {
+            const savedUsername = localStorage.getItem('username');
+            
+            if (savedUsername) {
+                // User is already logged in, show dashboard
+                loginScreen.style.display = 'none';
+                dashboard.style.display = 'block';
+                
+                // Update user info
+                welcomeUser.textContent = `Welcome, ${savedUsername}!`;
+                userAvatar.textContent = savedUsername.charAt(0).toUpperCase();
+            }
+        });
+
+        // Channel switching
+        const channels = document.querySelectorAll('.channel');
+        channels.forEach(channel => {
+            channel.addEventListener('click', function() {
+                // Remove active class from all channels
+                channels.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked channel
+                this.classList.add('active');
+                
+                // In a real app, you would load the appropriate content here
+            });
+        });
+    </script>
+</body>
+</html>
